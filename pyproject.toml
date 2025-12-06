@@ -1,5 +1,5 @@
 [project]
-name = "games-review"
+name = "reviewer-games-site"
 version = "0.1.0"
 description = ""
 authors = [
@@ -8,6 +8,9 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "django (>=6.0,<7.0)",
+    "psycopg2 (>=2.9.11,<3.0.0)",
+    "dotenv (>=0.9.9,<0.10.0)"
 ]
 
 
