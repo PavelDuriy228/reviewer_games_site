@@ -9,7 +9,13 @@
     <div class="col-md-4">
         <div class="card mb-4">
             <div class="card-body">
-                <h5 class="card-title">{{ game.title }}</h5>
+                <div class="d-flex align-items-center mb-2">
+                    {% if game.image %}
+                        <img src="{{ game.image }}" alt="icon" width="40" height="40" class="me-2 rounded">
+                    {% endif %}
+                    <h5 class="card-title mb-0">{{ game.title }}</h5>
+                </div>
+
                 <p class="card-text">{{ game.description|truncatechars:120 }}</p>
                 <a href="/games/{{ game.id }}/" class="btn btn-primary">Подробнее</a>
             </div>

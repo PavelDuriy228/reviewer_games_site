@@ -2,7 +2,12 @@
 {% block title %}{{ game.title }}{% endblock %}
 
 {% block content %}
-<h1>{{ game.title }}</h1>
+<div class="d-flex align-items-center mb-3">
+    {% if game.image %}
+        <img src="{{ game.image }}" alt="icon" width="60" height="60" class="me-3 rounded">
+    {% endif %}
+    <h1 class="mb-0">{{ game.title }}</h1>
+</div>
 <p>{{ game.description }}</p>
 
 <hr>
