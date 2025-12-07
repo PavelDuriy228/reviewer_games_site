@@ -1,21 +1,31 @@
 {% extends "base.html" %}
-{% block content %}
+{% block title %}{{ game.title }}{% endblock %}
 
+{% block content %}
 <h1>{{ game.title }}</h1>
 <p>{{ game.description }}</p>
 
-<a href="{% url 'add_review' game.id %}">Добавить отзыв</a>
+<hr>
 
-<h2>Отзывы:</h2>
-<ul>
-{% for review in reviews %}
-    <li>
-        <b>{{ review.user.username }}</b> — {{ review.rating }}/10<br>
-        {{ review.text }}
-    </li>
-{% empty %}
-    <p>Нет отзывов</p>
-{% endfor %}
-</ul>
+<h3>Отзывы</h3>
 
+{% if reviews %}
+    {% for review in reviews %}
+        <div class="border rounded p-3 mb-3">
+            <strong>{{ review.user.username }}</strong>
+            <span class="text-warning">{{ review.rating }}/10</span>
+            <p>{{ review.text }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Отзывов пока нет.</p>
+{% endif %}
+
+{% if user.is_authenticated %}
+    <a href="{% url 'add_review' game.id %}" class="btn btn-success mt-3">Добавить отзыв</a>
+{% else %}
+    <p class="mt-3">
+        <a href="/accounts/login/">Войдите</a>, чтобы оставить отзыв.
+    </p>
+{% endif %}
 {% endblock %}

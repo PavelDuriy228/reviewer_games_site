@@ -8,7 +8,6 @@ def game_detail(request, game_id):
     reviews = game.reviews.all()
     return render(request, "reviews/game_detail.html", {"game": game, "reviews": reviews})
 
-
 @login_required
 def add_review(request, game_id):
     game = get_object_or_404(Game, id=game_id)

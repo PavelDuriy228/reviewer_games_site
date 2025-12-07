@@ -1,17 +1,22 @@
 {% extends "base.html" %}
+{% block title %}Добавить отзыв{% endblock %}
+
 {% block content %}
+<h2>Добавить отзыв для "{{ game.title }}"</h2>
 
-<h1>Добавить отзыв на "{{ game.title }}"</h1>
-
-<form method="POST">
+<form method="post">
     {% csrf_token %}
-    <label>Оценка (1-10):</label>
-    <input type="number" name="rating" min="1" max="10" required><br>
 
-    <label>Комментарий:</label><br>
-    <textarea name="text" required></textarea><br>
+    <div class="mb-3">
+        <label class="form-label">Оценка (1–10)</label>
+        <input type="number" name="rating" class="form-control" min="1" max="10" required>
+    </div>
 
-    <button type="submit">Отправить</button>
+    <div class="mb-3">
+        <label class="form-label">Текст отзыва</label>
+        <textarea name="text" rows="4" class="form-control" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Отправить</button>
 </form>
-
 {% endblock %}

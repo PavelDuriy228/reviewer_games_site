@@ -1,18 +1,23 @@
 {% extends "base.html" %}
+{% block title %}Главная{% endblock %}
 
 {% block content %}
-<h1>Обзоры игр</h1>
+<h1 class="mb-4">Список игр</h1>
 
-<ul>
+<div class="row">
     {% for game in games %}
-        <li>
-            <a href="{% url 'game_detail' game.id %}">
-                {{ game.title }}
-            </a>
-        </li>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">{{ game.title }}</h5>
+                <p class="card-text">{{ game.description|truncatechars:120 }}</p>
+                <a href="/games/{{ game.id }}/" class="btn btn-primary">Подробнее</a>
+            </div>
+        </div>
+    </div>
     {% empty %}
-        <p>Нет игр</p>
+        <p>Пока нет игр.</p>
     {% endfor %}
-</ul>
+</div>
 
 {% endblock %}
