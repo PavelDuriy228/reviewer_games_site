@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ game.title }}</h1>
+<p>{{ game.description }}</p>
+
+<a href="{% url 'add_review' game.id %}">Добавить отзыв</a>
+
+<h2>Отзывы:</h2>
+<ul>
+{% for review in reviews %}
+    <li>
+        <b>{{ review.user.username }}</b> — {{ review.rating }}/10<br>
+        {{ review.text }}
+    </li>
+{% empty %}
+    <p>Нет отзывов</p>
+{% endfor %}
+</ul>
+
+{% endblock %}
