@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Добавить игру</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Название игры</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            <textarea name="description" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Дата выхода</label>
+            <input type="date" name="release_date" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">URL иконки игры</label>
+            <input type="url" name="image" class="form-control" placeholder="https://...">
+            <small class="text-muted">
+                Если оставить пустым или URL недоступен — будет установлена иконка по умолчанию.
+            </small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+</div>
+{% endblock %}

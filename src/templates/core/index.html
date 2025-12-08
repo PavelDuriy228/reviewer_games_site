@@ -12,7 +12,7 @@
                 <div class="d-flex align-items-center mb-2">
                     {% if game.image %}
                         <img src="{{ game.image }}" alt="icon" width="40" height="40" class="me-2 rounded">
-                    {% endif %}
+                    {% endif %} 
                     <h5 class="card-title mb-0">{{ game.title }}</h5>
                 </div>
 
@@ -25,5 +25,7 @@
         <p>Пока нет игр.</p>
     {% endfor %}
 </div>
+
+<a href="{% url 'add_game' %}">➕ Добавить игру</a>
 
 {% endblock %}
