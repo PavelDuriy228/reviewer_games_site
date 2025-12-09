@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load socialaccount %} {# нужен тег provider_login_url и providers_media_js #}
+{% load static %}
+
+{% block title %}Вход — GamesReview{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-3 text-center">Войти</h3>
+
+        {# Показываем сообщения об ошибках формы #}
+        {% if form.errors %}
+          <div class="alert alert-danger">
+            Пожалуйста, исправьте ошибки в форме.
+          </div>
+        {% endif %}
+
+        {# Если есть next-параметр, keep it #}
+        <form method="post" action="{% url 'account_login' %}">
+          {% csrf_token %}
+          {{ form.as_p }}
+
+          {# Делаем скрытую передачу next, если есть #}
+          {% if next %}
+            <input type="hidden" name="next" value="{{ next }}" />
+          {% endif %}
+
+          <div class="d-grid gap-2 mt-2">
+            <button type="submit" class="btn btn-primary">Войти</button>
+          </div>
+        </form>
+
+        <hr>
+
+        {# Кнопка входа через Google #}
+        <div class="text-center">
+          <p class="mb-2 text-muted">Или</p>
+
+          <!-- Явно формируем ссылку на провайдера Google -->
+          <a href="{% provider_login_url 'google' process='login' %}" class="btn btn-outline-danger d-flex align-items-center justify-content-center">
+            <img src="{% static 'icons/google-logo.svg' %}" alt="Google" style="width:20px; height:20px; margin-right:8px;">
+            Войти через Google
+          </a>
+
+          {# Если хочешь показывать кнопки для всех доступных провайдеров:
+             {% for provider in socialaccount_providers %}
+               <a href="{% provider_login_url provider.id %}">Sign in with {{ provider.name }}</a>
+             {% endfor %}
+          #}
+        </div>
+
+        <hr>
+
+        <div class="small text-center">
+          <a href="{% url 'account_reset_password' %}">Забыли пароль?</a> ·
+          <a href="{% url 'account_signup' %}">Регистрация</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# Некоторым провайдерам allauth добавляет JS; этот тег полезен (не обязателен для Google), но оставить безопасно #}
+{% providers_media_js %}
+{% endblock %}
