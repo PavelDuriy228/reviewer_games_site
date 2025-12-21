@@ -55,7 +55,8 @@ INSTALLED_APPS = [
     'apps.core',
     'apps.reviews',
     'apps.users',
-    'apps.game_forum'
+    'apps.game_forum',
+    'apps.forum_game_2'
 ]
 
 SITE_ID = 1
