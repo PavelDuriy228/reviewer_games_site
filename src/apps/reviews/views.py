@@ -4,7 +4,7 @@ from .models import Game, Review
 from django.shortcuts import render, redirect
 from .forms import AddGameForm
 from .models import Game
-from .utils import is_valid_image_url
+from .sentiment import analyze_sentiment
 
 
 def game_detail(request, game_id):
@@ -21,7 +21,17 @@ def add_review(request, game_id):
     if request.method == "POST":
         rating = int(request.POST.get("rating"))
         text = request.POST.get("text")
-        Review.objects.create(game=game, user=request.user, rating=rating, text=text)
+
+        sentiment = analyze_sentiment(text)
+
+        Review.objects.create(
+            game=game,
+            user=request.user,
+            rating=rating,
+            text=text,
+            sentiment=sentiment
+        )
+
         return redirect("game_detail", game_id=game_id)
 
     return render(request, "reviews/add_review.html", {"game": game})
