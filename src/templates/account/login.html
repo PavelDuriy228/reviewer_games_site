@@ -1,26 +1,54 @@
 {% extends "base.html" %}
 {% load socialaccount %}
+{% load static %}
+
+{% block title %}Вход — GamesReview{% endblock %}
 
 {% block content %}
-<div class="form-container">
-    <h2>Вход в аккаунт</h2>
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
 
-    <form method="post" action="{% url 'account_login' %}">
-        {% csrf_token %}
-        {{ form.as_p }}
+        <h3 class="text-center mb-4">Вход</h3>
 
-        <button type="submit">Войти</button>
-    </form>
+        {% if form.errors %}
+          <div class="alert alert-danger">
+            Неверный логин или пароль
+          </div>
+        {% endif %}
 
-    <hr>
+        <form method="post" action="{% url 'account_login' %}">
+          {% csrf_token %}
+          {{ form.as_p }}
 
-    <a href="{% provider_login_url 'google' %}" class="google-btn">
-        Войти через Google
-    </a>
+          {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+          {% endif %}
 
-    <p>
-        Нет аккаунта?
-        <a href="{% url 'account_signup' %}">Регистрация</a>
-    </p>
+          <button class="btn btn-primary w-100 mt-2">
+            Войти
+          </button>
+        </form>
+
+        <hr>
+
+        <a href="{% provider_login_url 'google' process='login' %}"
+           class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center">
+          <img src="{% static 'icons/google-logo.svg' %}"
+               style="width:18px; margin-right:8px;">
+          Войти через Google
+        </a>
+
+        <div class="text-center mt-3">
+          <a href="{% url 'account_signup' %}">Регистрация</a> ·
+          <a href="{% url 'account_reset_password' %}">Забыли пароль?</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
 </div>
+
+{% providers_media_js %}
 {% endblock %}

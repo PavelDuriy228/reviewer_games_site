@@ -1,7 +1,8 @@
+# apps/forum/urls.py
+
 from django.urls import path
-from .views import all_comments, add_comment
+from .views import chat
 
 urlpatterns = [
-    path("<int:game_id>/", all_comments, name="game_comments"),
-    path("add-comments/", add_comment, name="add_game"),
+    path("", chat, name="forum_chat"),
 ]

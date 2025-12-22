@@ -1,23 +1,20 @@
-from django.shortcuts import render, get_object_or_404, redirect
+# apps/forum/views.py
+
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
-from apps.reviews.models import Game
-from .models import Comment
-from django.shortcuts import render
+from .models import Message
 
 @login_required
-def add_comment(request, game_id):
-    game = get_object_or_404(Game, id=game_id)
+def chat(request):
+    if request.method == "POST":
+        text = request.POST.get("text")
 
-    if request.method == "POST":        
-        comment = request.POST.get("text")
-        Comment.objects.create(game=game, user=request.user, message = comment)
-        return redirect("game_detail", game_id=game_id)
-    
-    games = Game.objects.all()
-    return render(request, "core/index.html", {"games": games})
+        if text and text.strip():
+            Message.objects.create(
+                user=request.user,
+                text=text.strip()
+            )
+        return redirect("forum_chat")
 
-def all_comments(request, game_id):
-    game = get_object_or_404(Game, id=game_id)
-    comments = game.comments.all()
-    return comments
-
+    messages = Message.objects.select_related("user").all()[:100]
+    return render(request, "forum_game_2/chat.html", {"messages": messages})

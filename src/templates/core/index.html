@@ -1,31 +1,96 @@
 {% extends "base.html" %}
-{% block title %}Главная{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Список игр</h1>
-
 <div class="row">
-    {% for game in games %}
-    <div class="col-md-4">
-        <div class="card mb-4">
-            <div class="card-body">
-                <div class="d-flex align-items-center mb-2">
-                    {% if game.image %}
-                        <img src="{{ game.image }}" alt="icon" width="40" height="40" class="me-2 rounded">
-                    {% endif %} 
-                    <h5 class="card-title mb-0">{{ game.title }}</h5>
-                </div>
 
-                <p class="card-text">{{ game.description|truncatechars:120 }}</p>
-                <a href="/games/{{ game.id }}/" class="btn btn-primary">Подробнее</a>
-            </div>
-        </div>
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <div class="col-md-8">
+
+    <!-- Заголовок + кнопка -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Игры</h2>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'add_game' %}"
+           class="btn btn-success btn-sm">
+          + Добавить игру
+        </a>
+      {% endif %}
     </div>
+
+    {% for game in games %}
+      <div class="card mb-2 shadow-sm">
+        <div class="card-body d-flex align-items-center">
+
+          <!-- ИКОНКА -->
+          <div class="me-3">
+            <img
+              src="{% if game.image %}{{ game.image }}{% else %}/static/icons/default-game.png{% endif %}"
+              alt="{{ game.title }}"
+              style="width:64px; height:64px; object-fit:cover; border-radius:8px;"
+              onerror="this.onerror=null; this.src='/static/icons/default-game.png';">
+          </div>
+
+          <!-- ИНФОРМАЦИЯ -->
+          <div class="flex-grow-1">
+            <h5 class="mb-1">{{ game.title }}</h5>
+            <a href="{% url 'game_detail' game.id %}"
+               class="btn btn-sm btn-outline-primary">
+              Подробнее
+            </a>
+          </div>
+
+        </div>
+      </div>
     {% empty %}
-        <p>Пока нет игр.</p>
+      <p>Игр пока нет.</p>
     {% endfor %}
+  </div>
+
+  <!-- ЧАТ -->
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        Форум
+      </div>
+
+      <div class="card-body"
+           style="max-height:350px; overflow-y:auto; font-size:14px;">
+        {% for m in messages %}
+          <p class="mb-2">
+            <strong>{{ m.user.username }}</strong>
+            <span class="text-muted" style="font-size:11px;">
+              {{ m.created_at|date:"H:i" }}
+            </span><br>
+            {{ m.text }}
+          </p>
+          <hr class="my-1">
+        {% empty %}
+          <p class="text-muted">Сообщений пока нет.</p>
+        {% endfor %}
+      </div>
+
+      {% if user.is_authenticated %}
+      <div class="card-footer">
+        <form method="post" action="{% url 'forum_chat' %}">
+          {% csrf_token %}
+          <textarea name="text"
+                    class="form-control"
+                    rows="2"
+                    placeholder="Сообщение..."
+                    required></textarea>
+          <button class="btn btn-primary btn-sm mt-2 w-100">
+            Отправить
+          </button>
+        </form>
+      </div>
+      {% else %}
+      <div class="card-footer text-center">
+        <a href="{% url 'account_login' %}">Войдите</a>, чтобы писать в чат
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
 </div>
-
-<a href="{% url 'add_game' %}">➕ Добавить игру</a>
-
 {% endblock %}

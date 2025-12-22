@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Форум — GamesReview{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-8">
+
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <strong>Форум</strong>
+      </div>
+
+      <div class="card-body"
+           style="max-height:400px; overflow-y:auto;">
+
+        {% for message in messages %}
+          <div class="mb-3">
+            <strong>{{ message.user.username }}</strong>
+            <span class="text-muted" style="font-size:12px;">
+              {{ message.created_at|date:"d.m H:i" }}
+            </span>
+            <div>{{ message.text }}</div>
+          </div>
+          <hr>
+        {% empty %}
+          <p class="text-muted">Сообщений пока нет</p>
+        {% endfor %}
+
+      </div>
+
+      {% if user.is_authenticated %}
+      <div class="card-footer">
+        <form method="post">
+          {% csrf_token %}
+          <textarea name="text"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Введите сообщение..."
+                    required></textarea>
+          <button class="btn btn-primary mt-2 w-100">
+            Отправить
+          </button>
+        </form>
+      </div>
+      {% else %}
+      <div class="card-footer text-center">
+        <a href="{% url 'account_login' %}">
+          Войдите, чтобы писать сообщения
+        </a>
+      </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

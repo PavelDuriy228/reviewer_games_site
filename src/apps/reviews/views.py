@@ -24,12 +24,13 @@ def add_review(request, game_id):
         Review.objects.create(game=game, user=request.user, rating=rating, text=text)
         return redirect("game_detail", game_id=game_id)
 
-    return render(request, "core/index.html", {"game": game})
+    return render(request, "reviews/add_review.html", {"game": game})
 
 
 
 DEFAULT_ICON = "/static/header.jpg"
 
+@login_required
 def add_game(request):
     if request.method == "POST":
         form = AddGameForm(request.POST)

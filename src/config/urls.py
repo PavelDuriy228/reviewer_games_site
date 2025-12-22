@@ -24,5 +24,7 @@ urlpatterns = [
     path('games/', include('apps.reviews.urls')),
     path('users/', include('apps.users.urls')),
     path("accounts/", include("allauth.urls")),     # Google OAuth
-    path('forum/', include('apps.game_forum.urls')),    
+    # path('forum/', include('apps.game_forum.urls')),    
+    path("forum/", include("apps.forum_game_2.urls")),
+
 ]
